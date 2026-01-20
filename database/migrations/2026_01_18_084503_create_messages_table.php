@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('email');
             $table->text('message');
             $table->timestamps();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+
         });
     }
 

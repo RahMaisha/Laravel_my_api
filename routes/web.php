@@ -4,8 +4,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ApiKeyController;
 
-// Root route: redirect to login or messages if already authenticated
+// Root route: redirect to log in or messages if already authenticated
 Route::get('/', function () {
     return Auth::check() ? redirect('/messages') : redirect('/login');
 });
@@ -26,6 +27,11 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // Protect messages page with auth middleware
 Route::middleware('auth')->group(function () {
     Route::get('/messages', [MessageController::class, 'view']);
+});
+
+
+Route::middleware('auth')->group(function () {
+    Route::post('/api-keys', [ApiKeyController::class, 'store']);
 });
 
 // Test mail route (optional)

@@ -16,4 +16,8 @@ class Message extends Model
         'email',
         'message'
     ];
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
+
 }
