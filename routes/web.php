@@ -9,6 +9,14 @@ use App\Http\Controllers\Auth\LoginController;
 Route::get('/', function () {
     return Auth::check() ? redirect('/messages') : redirect('/login');
 });
+use App\Http\Controllers\Auth\RegisterController;
+
+Route::get('/register', [RegisterController::class, 'showRegisterForm'])
+    ->middleware('guest')
+    ->name('register');
+
+Route::post('/register', [RegisterController::class, 'register'])
+    ->middleware('guest');
 
 // Login routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
